@@ -1,0 +1,57 @@
+# Smoke-test configuration: same models and metrics as experiment.toml, tiny
+# sample sizes. Use it to check the pipeline end to end in a few minutes.
+
+device = "auto"                 # "auto" | "mps" | "cuda" | "cpu"
+data_cache_dir = "data"         # downloaded dataset files are cached here
+results_path = "results/smoke_results.json"
+
+[storage]
+ternary_bits_per_weight = 1.58  # log2(3): information content of one {-1, 0, +1} weight
+packed_bits_per_weight = 2.0    # how the checkpoint actually packs ternary weights (4 per byte)
+full_precision_bits = 16.0      # bf16 baseline for every non-ternary tensor
+weight_sample_layer = "model.layers.0.mlp.up_proj"
+weight_histogram_bins = 81
+weight_histogram_range = 4.0     # plot weights within ±4 × mean|w|
+
+[[models]]
+label = "BitNet b1.58 2B"
+hf_id = "microsoft/bitnet-b1.58-2B-4T"
+family = "bitnet"
+dtype = "bfloat16"
+
+[[models]]
+label = "Llama 3.2 3B"
+hf_id = "unsloth/Llama-3.2-3B"   # ungated mirror of meta-llama/Llama-3.2-3B (same weights)
+family = "llama"
+dtype = "bfloat16"
+
+[perplexity]
+name = "WikiText-2 (test)"
+dataset_repo = "Salesforce/wikitext"
+dataset_file = "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+text_column = "text"
+context_length = 1024           # tokens the model sees per window
+stride = 512                    # new tokens scored per window; the rest is context
+max_eval_tokens = 4096
+
+[[choice_tasks]]
+name = "HellaSwag"
+format = "hellaswag"
+dataset_repo = "Rowan/hellaswag"
+dataset_file = "data/validation-00000-of-00001.parquet"
+num_examples = 20
+seed = 1234
+
+[[choice_tasks]]
+name = "ARC-Easy"
+format = "arc"
+dataset_repo = "allenai/ai2_arc"
+dataset_file = "ARC-Easy/test-00000-of-00001.parquet"
+num_examples = 20
+seed = 1234
+
+[speed]
+prompt = "Explain in simple terms why the sky is blue, and what causes sunsets to look red."
+new_tokens = 16
+warmup_runs = 1
+timed_runs = 1
