@@ -1,0 +1,26 @@
+{
+  "performance_prompts": [
+    "An engineer is designing a local language model service. Describe how to decide how many concurrent requests to admit and which signals to measure during the load test.",
+    "Explain the difference between the time a user waits for the first generated word and the time needed for all remaining words in a response.",
+    "Write a short example of a reproducible experiment that measures how a single change to a computer program affects its speed under the same workload.",
+    "Describe a practical method for deciding whether a model that uses lower precision is good enough for a small application running on a laptop."
+  ],
+  "quality": [
+    {"id": "ticket", "group": "extraction", "question": "The incident ticket is INC-482 and the owner is Uma. Return only the ticket ID.", "answers": ["INC-482"]},
+    {"id": "region", "group": "extraction", "question": "A service report says: region=west, owner=Kai, status=green. What is the region? One word.", "answers": ["west"]},
+    {"id": "port", "group": "extraction", "question": "The server listens on port 8080 and uses four workers. Return the port number only.", "answers": ["8080"]},
+    {"id": "owner", "group": "extraction", "question": "Team Amber owns Search. Team Blue owns Billing. Which team owns Billing? Reply with the color only.", "answers": ["blue"]},
+    {"id": "sum", "group": "arithmetic", "question": "What is 7 plus 5? Reply with digits only.", "answers": ["12"]},
+    {"id": "multiply", "group": "arithmetic", "question": "There are three batches of four items each. How many items are there in total? Reply with digits only.", "answers": ["12"]},
+    {"id": "subtract", "group": "arithmetic", "question": "A queue starts with 15 jobs. Seven finish. How many remain? Reply with digits only.", "answers": ["8"]},
+    {"id": "half", "group": "arithmetic", "question": "What is half of 18? Reply with digits only.", "answers": ["9"]},
+    {"id": "capital", "group": "knowledge", "question": "What is the capital city of France? Reply with the city name only.", "answers": ["Paris"]},
+    {"id": "planet", "group": "knowledge", "question": "Which planet is called the Red Planet? Give only the planet name.", "answers": ["Mars"]},
+    {"id": "weekday", "group": "knowledge", "question": "What day comes immediately after Monday? One word.", "answers": ["Tuesday"]},
+    {"id": "opposite", "group": "knowledge", "question": "What is the opposite of north on a compass? One word.", "answers": ["south"]},
+    {"id": "threshold", "group": "rules", "question": "The rule is alert when latency exceeds 80 milliseconds. The measured latency is 95 milliseconds. Should an alert fire? Answer yes or no.", "answers": ["yes"]},
+    {"id": "sort", "group": "rules", "question": "Choose the smallest number from 19, 4, 23, 8. Reply with digits only.", "answers": ["4"]},
+    {"id": "sequence", "group": "rules", "question": "A pipeline runs collect, validate, publish in that order. Which step is second? One word.", "answers": ["validate"]},
+    {"id": "status", "group": "rules", "question": "Use the label open if a ticket is unresolved, and closed if it is resolved. The ticket is unresolved. Return just the label.", "answers": ["open"]}
+  ]
+}
